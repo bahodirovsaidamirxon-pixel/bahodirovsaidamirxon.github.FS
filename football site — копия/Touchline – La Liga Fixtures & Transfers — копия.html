@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Touchline – La Liga Fixtures & Transfers</title>
+<style>
+:root{--bg:#dff8f1;--bg2:#d9e9ff;--h1:#0a8f9c;--h2:#1b4fc4;--surface:#fff;--ink:#0b2540;--mute:#4a6a84;--line:#bfe0ea;--pitch:#0b5fc4;--chalk:#eefaf8;--hot:#e8b100;--live:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06222b;--bg2:#0a1f45;--h1:#0a6f7a;--h2:#143a8f;--surface:#0d2b40;--ink:#e6f4ff;--mute:#8fb2cc;--line:#1c4262;--pitch:#5cbcff;--chalk:#0a2236;--hot:#f0c43a;--live:#ff6b6b}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--pitch);color:#fff;padding:28px 20px 0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 60px,transparent 60px 120px)}
+.wrap{max-width:1180px;margin:0 auto}
+.grid{display:grid;gap:0 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}
+.grid .empty{grid-column:1/-1}
+h1{margin:0;font:800 clamp(2rem,6vw,3.2rem)/1 "Arial Narrow",Impact,sans-serif;letter-spacing:.01em}
+.sub{margin:6px 0 20px;opacity:.85}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.langs{display:flex;gap:4px}
+.langs button{font:inherit;font-size:.85rem;font-weight:700;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;padding:5px 10px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:#0b4fa0}
+nav{display:flex;gap:4px}
+nav button{font:inherit;font-weight:600;border:0;background:rgba(255,255,255,.14);color:#fff;padding:10px 20px;border-radius:10px 10px 0 0;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main{padding:20px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tools input,.tools select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+.tools input{flex:1 1 180px}
+.count{color:var(--mute);margin:0 0 10px;font-size:.9rem}
+.day{font:700 1.2rem "Arial Narrow",sans-serif;margin:22px 0 8px;color:var(--pitch)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.tr{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:14px 16px;align-items:center}
+.tr b{font-size:1.08rem}
+.pos{color:var(--mute);font-size:.9rem}
+.move{display:flex;align-items:center;gap:8px;flex-wrap:wrap;grid-column:1/-1;font-size:.95rem}
+.club{background:var(--chalk);border:1px solid var(--line);border-radius:6px;padding:2px 9px}
+.club.to{border-color:var(--pitch);font-weight:700}
+.fee{font:800 1.15rem "Arial Narrow",sans-serif;color:var(--pitch);text-align:right}
+.fee.free{color:var(--mute)}
+.fx{display:grid;grid-template-columns:54px 1fr auto 1fr;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.fx:first-child{border-top:0}
+.fx .t{color:var(--mute);font-variant-numeric:tabular-nums}
+.fx .h{text-align:right;font-weight:600}.fx .a{font-weight:600}
+.sc{font:800 1.2rem "Arial Narrow",sans-serif;background:var(--chalk);border:1px solid var(--line);border-radius:6px;padding:1px 10px;min-width:64px;text-align:center}
+.sc.up{color:var(--mute);font-weight:600}
+.sc.lv{color:var(--live);border-color:var(--live)}
+.lg{grid-column:2/-1;color:var(--mute);font-size:.8rem;margin-top:-6px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.fx{transition:background .15s ease}
+@media (hover:hover){.card:not(.empty):hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.14);border-color:var(--pitch)}.fx:hover{background:var(--chalk)}}
+@media (prefers-reduced-motion:reduce){.card,.fx{transition:none}.card:not(.empty):hover{transform:none}}
+.note{font-size:.82rem;color:var(--mute);margin-top:24px}
+@media(max-width:520px){header{padding:20px 14px 0}main{padding:14px}nav button{flex:1;padding:12px 8px}.tools select{flex:1 1 45%}.fx{grid-template-columns:44px 1fr auto 1fr;padding:12px;gap:6px}.fx .h,.fx .a{font-size:.88rem}.sc{min-width:56px}}
+@media(min-width:900px){header{padding:40px 32px 0}main{padding:28px 32px}body{font-size:17px}.fx{padding:14px 18px}}
+@media(min-width:1400px){.wrap{max-width:1360px}}
+.m+.m{border-top:1px solid var(--line)}.m .fx{border-top:0;cursor:pointer}
+.sq{padding:4px 18px 18px;background:var(--chalk);border-top:1px solid var(--line)}
+.sq.none{padding:14px 18px;color:var(--mute);font-size:.92rem}
+.gls{display:flex;flex-wrap:wrap;gap:4px 14px;padding:12px 0;font-size:.9rem}.gls b{color:var(--pitch)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sq h3{margin:0 0 4px;font-size:1rem;color:var(--pitch)}.sq h4{margin:10px 0 4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sq ul{list-style:none;margin:0;padding:0;font-size:.92rem}.sq li{padding:2px 0}.sq li i{display:inline-block;width:20px;font-style:normal;font-weight:700;font-size:.75rem;color:var(--mute)}
+.sq .bn{opacity:.75}
+@media(max-width:520px){.cols{gap:10px}.sq{padding:4px 12px 14px}.sq ul{font-size:.82rem}.sq li i{width:16px}}
+body{background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%) fixed}
+header{background-color:transparent;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 60px,transparent 60px 120px),linear-gradient(120deg,var(--h1),var(--h2))}
+nav button[aria-selected=true]{background:var(--bg)}
+:root[data-comp=laliga]{--bg:#0a0a0a;--bg2:#7a0b12;--h1:#000;--h2:#c4121b;--surface:#161012;--ink:#f6eaea;--mute:#c9a3a6;--line:#3a1d20;--pitch:#ff4b55;--chalk:#1e1214;--hot:#ffd23f}
+:root[data-comp=all]{--bg:#c9f7e8;--bg2:#ffd0d3;--h1:#0a8f86;--h2:#c4121b;--surface:#fff;--ink:#12232b;--mute:#4f6a6f;--line:#b9dcd8;--pitch:#c4161c;--chalk:#effaf7}
+:root[data-comp=all] .langs button[aria-pressed=true]{color:#9c0f17}
+:root[data-comp=all] .card:not(.empty):hover{box-shadow:0 10px 24px rgba(196,22,28,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-comp=all]{--bg:#052a27;--bg2:#3a0a10;--h1:#0a6f66;--h2:#8f0f16;--surface:#0e2a2b;--ink:#e6fbf6;--mute:#9cc7c1;--line:#1f4a47;--pitch:#ff6b73;--chalk:#0b2222}}
+:root[data-comp=laliga] .langs button[aria-pressed=true]{color:#9c0f17}
+:root[data-comp=laliga] .card:not(.empty):hover{box-shadow:0 10px 24px rgba(255,40,50,.25)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><h1>Touchline</h1><div class="langs" id="langs" role="group" aria-label="Language"></div></div>
+<p class="sub" id="sub"></p>
+<nav role="tablist"><button role="tab" id="tab-f" aria-selected="true"></button><button role="tab" id="tab-t" aria-selected="false"></button></nav>
+</div></header>
+<main><div class="wrap">
+<div class="tools" id="tools"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div id="list"></div>
+<p class="note" id="note"></p>
+</div></main>
+<script>
+/* utc|home|away|score  (score "3-0" final, "L0-1" live at snapshot, empty = not played) */
+const RAW={
+"La Liga":[
+"2026-12-04T20:00|Alavés|Espanyol|2-2|ALA-ESP","2026-12-05T13:00|Racing Santander|Deportivo La Coruña|1-2|RAC-DEP","2026-12-05T15:15|Rayo Vallecano|Levante|2-1|RVC-LEV","2026-12-05T17:30|Villarreal|Real Sociedad|3-1|VIL-RSO","2026-12-05T20:00|Barcelona|Celta Vigo|4-1|BAR-RCC","2026-12-06T13:00|Osasuna|Elche|2-0|OSA-ELC","2026-12-06T15:15|Athletic Bilbao|Real Madrid|1-1|ATH-RMA","2026-12-06T17:30|Getafe|Valencia|0-3|GET-VCF","2026-12-06T20:00|Atlético Madrid|Real Betis|5-6|ATM-BET","2026-12-07T20:00|Sevilla|Málaga|6-1|SEV-MCF",
+"2026-12-11T20:00|Elche|Sevilla||","2026-12-12T13:00|Levante|Alavés||","2026-12-12T15:15|Villarreal|Rayo Vallecano||","2026-12-12T17:30|Málaga|Barcelona||","2026-12-12T20:00|Real Betis|Racing Santander||","2026-12-13T13:00|Atlético Madrid|Valencia||","2026-12-13T15:15|Deportivo La Coruña|Athletic Bilbao||","2026-12-13T17:30|Real Sociedad|Getafe||","2026-12-13T20:00|Real Madrid|Osasuna||","2026-12-14T20:00|Espanyol|Celta Vigo||"],
+"Champions League":["2026-11-25T17:45|Sabah|Barcelona|1-4|CL-SBH-BAR","2026-11-25T17:45|Slavia Prague|Villarreal|0-1|CL-SLA-VIL","2026-11-25T20:00|Atlético Madrid|Viking|2-0|CL-ATM-VIK","2026-11-25T20:00|Club Brugge|Liverpool|0-3|CL-BRU-LFC","2026-11-25T20:00|Inter|Stuttgart|2-0|CL-INT-VFB","2026-11-25T20:00|Shakhtar Donetsk|Fenerbahçe|0-1|CL-SHA-FEN","2026-11-25T20:00|Lille|Bayern Munich|2-1|CL-LIL-BMU","2026-11-25T20:00|PSG|Roma|2-2|CL-PSG-ROM","2026-11-25T20:00|Sporting CP|Manchester United|2-2|CL-SPO-MUN","2026-12-08T17:45|Viking|Feyenoord|3-2|CL-VIK-FEY","2026-12-08T17:45|Villarreal|Sabah|4-2|CL-VIL-SBH",
+"2026-12-08T20:00|AEK Athens|Galatasaray||CL-AEK-GAL","2026-12-08T20:00|Roma|Sporting CP||CL-ROM-SPO","2026-12-08T20:00|Aston Villa|PSG||CL-AVL-PSG","2026-12-08T20:00|Barcelona|Manchester City||CL-BAR-MCI","2026-12-08T20:00|Bayern Munich|Slavia Prague||CL-BMU-SLA","2026-12-08T20:00|Manchester United|RB Leipzig||CL-MUN-RBL","2026-12-08T20:00|Napoli|Club Brugge||CL-NAP-BRU","2026-12-09T17:45|Real Betis|Como||","2026-12-09T17:45|Slovan Bratislava|Shakhtar Donetsk||","2026-12-09T20:00|Arsenal|Real Madrid||","2026-12-09T20:00|Dortmund|Inter||","2026-12-09T20:00|LASK|Fenerbahçe||","2026-12-09T20:00|Liverpool|Porto||","2026-12-09T20:00|PSV|Atlético Madrid||","2026-12-09T20:00|Lens|Bodø/Glimt||","2026-12-09T20:00|Stuttgart|Lille||"]};
+/* Squads: starters (11) / bench. G=goalkeeper D=defender M=midfielder F=forward. Goals: minute|side|player|flag */
+const SQ={
+"SEV-MCF":{h:"G Vlachodimos, Odysseas;D Iglesias, Juan;D Gallo Lopez, Andres;D Salas, Kike;D Suazo, Gabriel;M Agoume, Lucien;M Fofana, Youssouf;F Vargas, Ruben;M Kochorashvili, Giorgi;F Correia, Felix;F Stassin, Lucas/F Romero, Isaac;G Gonzalez, Fran;M Guillen, Nico;F Scuri, Marc",a:"G Herrero, Alfonso;D Puga, Carlos;D Murillo, Diego;D Recio, Angel;F Larrubia, David;M Cajuste, Jens-Lys;M Merino, Izan;M Martinez, Pablo;F Munoz, Joaquin;F Chupete;F Nino, Adrian/F Juani;D Galilea, Einar;D Berrocal, Juan;D Calero, Fernando",g:"8|h|Vargas, Ruben;13|a|Salas, Kike|og;30|h|Suazo, Gabriel;50|h|Fofana, Youssouf;68|h|Vargas, Ruben;81|h|Peque;85|h|Romero, Isaac"},
+"ALA-ESP":{h:"G Sivera, Antonio;D Tenaglia, Facundo;D Koski, Ville;D Otto, Jonny;M Rebbach, Abde;M Hidalgo, Angel;M Blanco, Antonio;M Ibáñez, Pablo;M Suarez, Denis;F Martinez, Toni;F Boye, Lucas/F Manas, Aitor;D Ibarzabal, Xanet Olaiz;M Guevara, Ander;F Diaz, Mariano",a:"G Fortuno, Angel;D El Hilali, Omar;D Riedel, Clemens;D Drkusic, Vanja;F Santiago, Alejandro;M Hernandez, Javier;M Moscardo, Gabriel;M Exposito, Edu;M Dolan, Tyrhys;M Milla, Pere;F Fernandez, Roberto/M Bauza, Rafael;F Fernandez, Marcos;F Kotovshchikov, Makar;M Zaragoza, Bryan",g:"11|h|Boye, Lucas|p;43|a|Riedel, Clemens;76|a|Fernandez, Roberto;90+5|h|Martinez, Toni|p"},
+"RAC-DEP":{h:"G Agirrezabala, Julen;D Ramon Parra, Pablo;D Felipe de Jesus Gomes, Pedro;D Belocian, Jeanuel;D Salinas, Jorge;M Prati, Matteo;M Martin, Ivan;F Luque Sierra, Iker;M Canales, Sergio;M Vicente, Inigo;F Zabiri, Yassir/F Villalibre, Asier;M Perez, Hugo;M Vallecillo, Andres;G Eriksson, Simon",a:"G Roman, Leo;F Mella, David;D Altimira, Adria;D Loureiro, Miguel;D Gimenez, Jose Maria;D Quagliata, Giacomo;F Carreno, Mario;M Casado, Marc;M Amatucci, Lorenzo;F Nsongo, Bil;F Aubameyang, Pierre-Emerick/D Navarro, Ximo;F Traore, Adama;D Angelino;F Eddahchouri, Zakaria",g:"26|h|Canales, Sergio;38|a|Quagliata, Giacomo;47|a|Aubameyang, Pierre-Emerick"},
+"RVC-LEV":{h:"G Audero, Emil;D Ratiu, Andrei;D Lejeune, Florian;M Ciss, Pathe;D Pedrosa, Adria;M Díaz, Pedro;M Bouare, Gnangoro;M Lopez, Unai;M Palazon, Isi;F De Frutos, Jorge;M Garcia, Alvaro/G Cardenas, Dani;D Balliu, Ivan;D Kumbulla, Marash;M Tsitaishvili, Georgiy",a:"G Ryan, Mathew;D Perez Gomez, Nacho;D Mandi, Aissa;D Dela;D Santos, Marc;D Garcia Raja, Víctor;M Requena, Daniel;M Olasagasti, Jon Ander;F Fernandez, Thiago;F Romero de Avila Araque, Ivan;M Brugue/D Cabello, Jorge;F Cortes, Paco;M Tape, Axel;F Musuayi, Yanis",g:"24|h|De Frutos, Jorge;57|h|Garcia, Alvaro;79|a|Etta, Karl"},
+"VIL-RSO":{h:"G Gulacsi, Peter;D Freeman, Alex;D Mourino, Santiago;D Costa, Logan;D Romero, Carlos;F Buchanan, Tajon;M Macia, Carlos;M Gueye, Pape;F Moleiro, Alberto;F Oluwaseyi, Tani;F Mikautadze, Georges/D Navarro, Pau;D Bonafe Ceita, Cesar;F Thiam, Cheikh Tidiane;G Gomez, Ruben",a:"G Remiro, Alex;D Aramburu, Jon;D Martin, Jon;M Zubeldia, Igor;F Gomez, Sergio;M Marin, Pablo;M Turrientes, Benat;M Gorrotxategi, Jon;F Guedes, Goncalo;F Oyarzabal, Mikel;M Sucic, Luka/M Lebarbier, Alex;F Diaz Gandara, Daniel;M Ochieng, Job;D Fort, Hector",g:"57|h|Romero, Carlos;67|h|Mikautadze, Georges;78|a|Sucic, Luka;89|h|Perez, Ayoze"},
+"BAR-RCC":{h:"G Garcia, Joan;D Kounde, Jules;D Cubarsi, Pau;D Garcia, Eric;D Cancelo, Joao;M Gavi;M Rodri;M Lopez, Fermin;M Adeyemi, Karim;F Jesus, Gabriel;F Gordon, Anthony/M Bisiwi, Jesse;D Cami, Alex;M Goren, Orian;F Raphinha",a:"G Radu, Ionut;D Rodriguez, Javi;D Caceres, Sebastian;D Alonso, Marcos;D Nunez, Alvaro;M Antanon, Andres;M Moriba, Ilaix;D Carreira, Sergio;D Rueda, Javi;F Duran, Pablo;F Driouech, Couhaib/F Aspas, Iago;D Lago, Yoel;M Burcio, Hugo;M Febas, Aleix",g:"42|h|Gavi;57|h|Gordon, Anthony;68|h|Raphinha;81|h|Raphinha;89|a|Swedberg, Williot"},
+"OSA-ELC":{h:"G Herrera, Sergio;D Rosier, Valentin;D Catena, Alejandro;D Boyomo, Flavien;D Rico, Diego;M Moncayola, Jon;M Torro, Lucas;F Garcia, Ruben;F Oroz, Aimar;M Moro, Raul;F Budimir, Ante/M Echegoyen, Mauro;G Fernandez, Rafa;M Osambela, Asier;D Santos, Unai",a:"G Dituro, Matias;D Sangare, Buba;M Redondo, Federico;D Chust, Víctor;D Revivo, Roy;M Villar, Gonzalo;M Morcillo, Javier;M Neto, Martim;F Cepeda, Lucas;F Nino, Fernando;M Valera, German/F Piera, Juan;D Gutierrez, Matia Barzic;M Aguado, Marc;M Houary, Ali",g:"4|h|Oroz, Aimar;50|h|Budimir, Ante|p"},
+"ATH-RMA":{h:"G Simon, Unai;D Rincon, Hugo;D Paredes, Aitor;D Laporte, Aymeric;D Berchiche, Yuri;M Urtasan, Peio;M Gerenabarrena, Benat;F Berenguer, Alex;M Sancet, Oihan;F Williams, Nico;F Williams, Inaki/M Jauregizar, Mikel;F Vizcay, Txus;D Larrea, Benat;D Areso, Jesus",a:"G Courtois, Thibaut;M Valverde, Federico;D Rudiger, Antonio;D Huijsen, Dean;D Cucurella, Marc;M Camavinga, Eduardo;M Tchouameni, Aurelien;F Guler, Arda;M Bellingham, Jude;F Diomande, Yan;F Vinicius Junior/F Espi, Carlos;D Dumfries, Denzel;M Pitarch Pinar, Thiago;M Silva, Bernardo",g:"51|h|Laporte, Aymeric;56|a|Huijsen, Dean"},
+"GET-VCF":{h:"G Soria, David;D Boselli, Sebastian;M Gudelj, Nemanja;D Romero, Zaid;M Garcia, Andres;M Terrats, Ramon;M Mangala, Orel;M Martin, Mario;D Mojica, Johan;F Unal, Enes;F Satriano, Martin/D Davinchi;G Ferrer, Diego;M Risco, Alberto;F Mayoral, Borja",a:"G Dimitrievski, Stole;D Arnau, Martinez;D Tarrega, Cesar;D Copete, Jose;D Gaya, Jose;D Maffeo, Pablo;M Ugrinic, Filip;M Pepelu;F Danjuma, Arnaut;M Guerra Moreno, Javier;F Sadiq, Umar/F Otorbi, David;M Mayol, Aaron;F Blazquez, Aimar;M Elliott, Harvey",g:"65|a|Pepelu|p;68|a|Danjuma, Arnaut;78|a|Danjuma, Arnaut"},
+"ATM-BET":{h:"G Oblak, Jan;D Llorente, Marcos;D Pubill, Marc;D Hancko, David;D Martinez, Dani;F Simeone, Giuliano;M Cardoso, Johnny;M Barrios, Pablo;M Baena, Alex;F David, Jonathan;M Kang-in, Lee/F Ortiz, Arnau;G Esquivel Gamez, Salvador;M Martinez Moya, Rodrigo Mendoza;D Hueso, Romeo",a:"G Valles, Alvaro;D Bellerin, Hector;D Bartra, Marc;D Natan;D Garcia, Francisco;M Fornals, Pablo;M Roca, Marc;M Deossa, Nelson;M Isco;F Ezzalzouli, Abde;F Hernandez, Cucho/M Bernal, Facundo;D Gomez, Diego;M Ortiz, Angel;G Conde, Diego",g:"6|h|Pubill, Marc;31|h|Simeone, Giuliano;39|a|Isco;46|a|Ezzalzouli, Abde;51|a|Hernandez, Cucho;55|a|Deossa, Nelson;64|h|Baena, Alex;67|h|David, Jonathan;81|h|Grimaldo, Alex|p;86|a|Parrott, Troy;90+9|a|Ezzalzouli, Abde"},
+"CL-SBH-BAR":{h:"G Pokatilov, Stas;D Zedadka, Akim;D Solvet, Steve;D Junior Almeida;D Puchacz, Tymoteusz;M Rahmonaliev, Umarli;M Lepinjica, Ivan;F Severina, Xander;M Queiroz, Du;M Nwachukwu, Christian;M Aliyev, Khayal/G Mirzammadov, Ravan;F Mickels, Joy-Lance;D Dasdamirov, Rahman;M Mutallimov, Tellur",a:"G Garcia, Joan;D Kounde, Jules;M De Jong, Frenkie;D Martin, Gerard;D Balde, Alejandro;M Gavi;M Pedri;M Adeyemi, Karim;M Lopez, Fermin;F Gordon, Anthony;F Jesus, Gabriel/M Bisiwi, Jesse;D Cami, Alex;F Gistau, Oscar;M Farinas Perez, Brian",g:"31|a|Gordon, Anthony;51|a|Gordon, Anthony;55|a|Adeyemi, Karim;60|a|Jesus, Gabriel;63|h|Mickels, Joy-Lance"},
+"CL-SLA-VIL":{h:"G Markovic, Jakub;D Vlcek, Tomas;D Holes, Tomas;D Zima, David;D N'Guessan, Ange Caumenan;M Suleiman, Mubarak;M Nowak, Wiktor;M Sadilek, Michal;D Jurasek, David;F Chytil, Mojmir;M Ayaosi, Emmanuel/D Barcot, David;D Kubiak, Oskar;F Schranz, Ivan;D Konecny, Mikulas",a:"G Junior, Luiz;D Mourino, Santiago;D Costa, Logan;D Veiga, Renato;D Cardona, Sergi;F Buchanan, Tajon;M Macia, Carlos;M Gueye, Pape;F Moleiro, Alberto;F Perez, Ayoze;F Oluwaseyi, Tani/D Bonafe Ceita, Cesar;F Thiam, Cheikh Tidiane;F Gaitan, Joselillo;D Romero, Carlos",g:"62|a|Buchanan, Tajon"},
+"CL-ATM-VIK":{h:"G Oblak, Jan;D Llorente, Marcos;D Le Normand, Robin;D Hancko, David;D Grimaldo, Alex;M Baena, Alex;M Koke;M Cardoso, Johnny;M Kang-in, Lee;F Alvarez, Julian;F Sorloth, Alexander/M Castillo, Jorge;D Hueso, Romeo;G Musso, Juan;M Hjulmand, Morten",a:"G Belko, Lubomir;D Haugen, Herman Johan;M Stensness, Gianni;D Falchener, Henrik;D Heggheim, Henrik;M Askildsen, Kristoffer;D Moi, Tobias;F Kvia-Egeskog, Simen;M Bjordal, Henrik;F Botheim, Erik;F Tripic, Zlatko/G Ostbo, Arild;M Cosic, Amin;F Fuglestad, Niklas Kemp;M Hansen, Jakob Segadal",g:"19|h|Sorloth, Alexander;24|h|Alvarez, Julian"},
+"CL-BRU-LFC":{h:"G Sommer, Yann;D Sabbe, Kyriani;D Spileers, Jorne;D Mechele, Brandon;D Seys, Joaquin;M Vetlesen, Hugo;M Potts, Freddie;M Vanaken, Hans;F Forbs, Carlos;F Tresoldi, Nicolo;M Lemarechal, Felix/G Vanden Driessche, Argus;M Virgili, Jan;F Vasovic, Andrej;D Siquet, Hugo",a:"G Alisson;D Frimpong, Jeremie;D Jacquet, Jeremy;D Araujo, Ronald;D Kerkez, Milos;M Nyoni, Treymaurice;M Szoboszlai, Dominik;F Munoz, Victor;M Wirtz, Florian;F Barcola, Bradley;F Isak, Alexander/G Woodman, Freddie;D Van Dijk, Virgil;F Ngumoha, Rio;D Gomez, Joe",g:"13|a|Isak, Alexander;79|a|Wirtz, Florian;82|a|Isak, Alexander"},
+"CL-INT-VFB":{h:"G Martinez, Josep;D Bisseck, Yann;D Akanji, Manuel;D Bastoni, Alessandro;D Spence, Djed;M Barella, Nicolo;M Sucic, Petar;M Mkhitaryan, Henrikh;D Augusto, Carlos;F Esposito, Francesco Pio;F Thuram, Marcus/M Bovo, Leonardo;F Lavelli, Mattheo;F Martinez, Lautaro;D Stones, John",a:"G Seimen, Dennis;D Jeltsch, Finn;D Chabot, Julian;D Hendriks, Ramon;D Vagnoman, Josha;M Nartey, Nikolas;M Spalt, Yanik;D Mittelstadt, Maximilian;M El Khannouss, Bilal;F Demirovic, Ermedin;M Fuhrich, Chris/D Jaquez, Luca;F Sauer, Leo;F Pejcinovic, Dzenan;G Bredlow, Fabian",g:"57|h|Sucic, Petar|p;74|h|Martinez, Lautaro"},
+"CL-SHA-FEN":{h:"G Riznyk, Dmytro;D Tobias;D Bondar, Valerii;D Matvienko, Mykola;D Pedro Henrique;M Nazaryna, Yehor;F Alisson;M Ocheretko, Oleh;M Gomes, Marlon;M Newerton;F Traore, Lassina Franck/F Obah, Prosper;M Gabriel Carvalho;M Isaque;F Luca Meirelles",a:"G Ederson;D Semedo, Nelson;D Skriniar, Milan;D Oppong, Kojo Peprah;D Brown, Archie;M Kante, N'Golo;M Yuksek, Ismail;F Greenwood, Mason;F Aydin, Oguz;F Muriqi, Vedat;F Akturkoglu, Kerem/M Elmaz, Bartug;F Lukaku, Romelu;F Kahveci, Irfan Can;G Cetin, Tarik",g:"56|a|Muriqi, Vedat"},
+"CL-LIL-BMU":{h:"G Ozer, Berke;D Goffi, Maxima Adeagan;D Ngoy, Nathan;D Ribeiro, Alexsandro;D Verdonk, Calvin;M Mukau, Ngalayel;M Bentaleb, Nabil;M Andre, Benjamin;M Mbappe, Ethan;F Ueda, Ayase;M Haraldsson, Hakon Arnar/G Sajous, Thomas;F Diaoune, Soriba;D Cossier, Isaac;D Srdanovic, Loun",a:"G Urbig, Jonas;D Stanisic, Josip;D Upamecano, Dayot;D Min-jae, Kim;D Ito, Hiroki;D Kimmich, Joshua;M Pavlovic, Aleksandar;M Laimer, Konrad;M Bischof, Tom;D Brown, Nathaniel;M Karl, Lennart/M Ndiaye, Bara Sapoko;F Codjo-Evora, Noah;G Podar-Stiube, David;G Ulreich, Sven",g:"15|a|Upamecano, Dayot;62|h|Ueda, Ayase;65|h|Pavlovic, Aleksandar|og"},
+"CL-PSG-ROM":{h:"G Safonov, Matvey;D Hakimi, Achraf;D Zabarnyi, Illia;D Pacho, Willian;D Mendes, Nuno;M Neves, Joao;M Vitinha;M Ruiz, Fabian;M Akliouche, Maghnes;F Torres, Ferran;M Mayulu, Senny/F Ndjantou, Quentin;M Fernandez, Pedro;D Boly, David;D Digne, Lucas",a:"G Svilar, Mile;D Mancini, Gianluca;D Ndicka, Evan;D Hermoso, Mario;D Franca, Wesley;M De Roon, Marten;M Kone, Manu;D Molina, Nahuel;M Pisilli, Niccolo;F Castro, Santiago;F Soule, Matias/G De Marzi, Giorgio;D Lulli, Emanuele;M Mora, Rodrigo;D Ghilardi, Daniele",g:"5|a|Hermoso, Mario;31|h|Zabarnyi, Illia;62|h|Dembele, Ousmane|p;78|a|Malen, Donyell|p"},
+"CL-SPO-MUN":{h:"G Pereira, Kaique;D Fresneda, Ivan;D Quaresma;D Inacio, Goncalo;M Araujo, Maxi;M Doumbia, Issa;M Andersen, Silas;M Altimira, Sergi;M Catamo, Geny;F Suarez, Luis;M Guilherme, Luis/F Goncalves, Flavio;M Simoes, Joao Pedro;M Felicissimo, Eduardo;D Ba, Ibrahima",a:"G Lammens, Senne;D Mazraoui, Noussair;D Maguire, Harry;D Yoro, Leny;D Martinez, Lisandro;M Tielemans, Youri;M Mainoo, Kobbie;F Diallo, Amad;M Fernandes, Bruno;F Mbeumo, Bryan;F Zirkzee, Joshua/D Heaven, Ayden;G Heaton, Tom;M Lacey, Shea;D Dorgu, Patrick",g:"33|h|Suarez, Luis|p;48|a|Fernandes, Bruno|p;50|a|Fernandes, Bruno;80|h|Suarez, Luis"},
+"CL-VIK-FEY":{h:"G Ostbo, Arild;D Heggheim, Henrik;M Stensness, Gianni;D Daland, Jesper;D Haugen, Kristoffer;M Bjordal, Henrik;D Moi, Tobias;M Askildsen, Kristoffer;F Botheim, Erik;F Christiansen, Peter;F Tripic, Zlatko/F Fuglestad, Niklas Kemp;M Hansen, Jakob Segadal;D Bassey, Essien;F Berisha, Veton",a:"G Kastenmeier, Florian;D Read, Givairo;M Kraaijeveld, Thijs;D Marmol, Mika;D Lopez, Javi;M Targhalline, Oussama;M Vanhoutte, Charles;M Valente, Luciano;F Schaken, Jerayno;F Ferri, Nacho;F Nelson, Reiss/F van Persie, Shaqueel;M Diarra, Gaoussou;M Van Den Elshout, Tobias;D Watanabe, Tsuyoshi",g:"13|h|Askildsen, Kristoffer;19|h|Christiansen, Peter;25|a|Read, Givairo;77|h|Stensness, Gianni;87|a|Valente, Luciano"},
+"CL-VIL-SBH":{h:"G Junior, Luiz;D Freeman, Alex;D Navarro, Pau;D Costa, Logan;D Cardona, Sergi;F Pepe, Nicolas;M Comesana, Santi;M Gueye, Pape;F Buchanan, Tajon;F Moreno, Gerard;F Perez, Ayoze/F El Jmili, Nizar;F Gaitan, Joselillo;M Macia, Carlos;F Thiam, Cheikh Tidiane",a:"G Pokatilov, Stas;D Zedadka, Akim;D Solvet, Steve;D Junior Almeida;D Puchacz, Tymoteusz;M Rahmonaliev, Umarli;M Lepinjica, Ivan;F Severina, Xander;F Simic, Veljko;M Nwachukwu, Christian;F Mickels, Joy-Lance/M Aliyev, Khayal;G Mirzammadov, Ravan;M Isayev, Aleksey;M Mutallimov, Tellur",g:"10|h|Perez, Ayoze;12|h|Perez, Ayoze;27|a|Simic, Veljko;65|a|Solvet, Steve;71|h|Gueye, Pape;90+6|h|Mikautadze, Georges"},
+"CL-BAR-MCI":{h:"G Garcia, Joan;D Kounde, Jules;D Cubarsi, Pau;D Garcia, Eric;D Martin, Gerard;M Lopez, Fermin;M Rodri;F Olmo, Dani;M Adeyemi, Karim;F Raphinha;F Gordon, Anthony/D Victor, Guillem;M Farinas Perez, Brian;M Bisiwi, Jesse;D Balde, Alejandro",a:"G Donnarumma, Gianluigi;M Nunes, Matheus;D Khusanov, Abdukodir;D Guehi, Marc;D Gvardiol, Josko;M Anderson, Elliot;M Bouaddi, Ayyoub;F Ndiaye, Iliman;M Fernandez, Enzo;F Doku, Jeremy;F Haaland, Erling/D Reis, Vitor;M Samba, Floyd;F Allan;D O'Reilly, Nico",g:""},
+"CL-AEK-GAL":{h:"G Strakosha, Thomas;D Rota, Lazaros;D Moukoudi, Harold;D Relvas, Filipe;D Pilios, Stavros;M Majer, Lovro;M Vitalis, Milan;M Marin, Razvan;M Kutesa, Dereck;M Gacinovic, Mijat;F Jovic, Luka/G Balamotis, Marios;F Zini;F Varga, Barnabas;M Kairinen, Kaan",a:"G Cakir, Ugurcan;D Singo, Wilfried;D Sanchez, Davinson;D Bardakci, Abdulkerim;F Sallai, Roland;M Lemina, Mario;M Torreira, Lucas;D Jakobs, Ismail;F Akgun, Yunus;M Batrakov, Aleksey;F Yilmaz, Baris Alper/F Gul, Deniz;F Lus, Berat;M Gundogan, Ilkay;M Nhaga, Renato",g:""},
+"CL-ROM-SPO":{h:"G Svilar, Mile;D Balerdi, Leonardo;D Ndicka, Evan;D Hermoso, Mario;D Lulli, Emanuele;M Kone, Manu;M Cristante, Bryan;D Molina, Nahuel;F Soule, Matias;M Mora, Rodrigo;F Malen, Donyell/M De Roon, Marten;G De Marzi, Giorgio;M Pisilli, Niccolo;D Ghilardi, Daniele",a:"G Silva, Rui;D Inacio, Goncalo;M Felicissimo, Eduardo;D Ba, Ibrahima;D Fresneda, Ivan;M Andersen, Silas;M Altimira, Sergi;M Araujo, Maxi;M Guilherme, Luis;M Doumbia, Issa;F Suarez, Luis/M Simoes, Joao Pedro;F Goncalves, Flavio;M Derry, Jesse;F Nel, Rafael Ferreira",g:""},
+"CL-AVL-PSG":{h:"G Suzuki, Zion;D Harwood-Bellis, Taylor;D Lindelof, Victor;D Torres, Pau;D Maatsen, Ian;M Goretzka, Leon;M Kamara, Boubacar;M McGinn, John;M Manzambi, Johan;F Mbaye, Ibrahim;F Jackson, Nicolas/F Alysson;F Hemmings, George;M Gomes, Joao;G Wright, James",a:"G Safonov, Matvey;D Hakimi, Achraf;D Zabarnyi, Illia;D Pacho, Willian;D Mendes, Nuno;M Neves, Joao;M Vitinha;M Zaire-Emery, Warren;M Akliouche, Maghnes;F Dembele, Ousmane;M Mayulu, Senny/M Fernandez, Pedro;F Ndjantou, Quentin;G Bar, Arthur;D Boly, David",g:""},
+"CL-BMU-SLA":{h:"G Ulreich, Sven;D Stanisic, Josip;D Upamecano, Dayot;D Min-jae, Kim;D Ito, Hiroki;D Kimmich, Joshua;M Pavlovic, Aleksandar;F Olise, Michael;M Bischof, Tom;F Diaz, Luis;M Karl, Lennart/F Codjo-Evora, Noah;G Podar-Stiube, David;M Ndiaye, Bara Sapoko;G Bartl, Jannis",a:"G Markovic, Jakub;D Holes, Tomas;D N'Guessan, Ange Caumenan;D Zima, David;D Vlcek, Tomas;M Sadilek, Michal;M Nowak, Wiktor;D Jurasek, David;M Suleiman, Mubarak;D Kubiak, Oskar;M Ayaosi, Emmanuel/G Rezek, Adam;D Barcot, David;D Isife, Samuel;F Kotrba, Matej",g:""},
+"CL-MUN-RBL":{h:"G Lammens, Senne;D Mazraoui, Noussair;D De Ligt, Matthijs;D Heaven, Ayden;D Shaw, Luke;M Santos, Andrey;M Mount, Mason;F Mbeumo, Bryan;M Fernandes, Bruno;F Cunha, Matheus;F Zirkzee, Joshua/M Thwaites, Jim Alec Joseph;D Armer, Daniel;D Munro, Reece;M Fletcher, Tyler",a:"G Vandevoordt, Maarten;M Baku, Ridle;D Lukeba, Castello;D Orban, Willi;D Raum, David;M El Aynaoui, Neil;M Banzuzi, Ezechiel;M Gruda, Brajan;M Baumgartner, Christoph;F Nusa, Antonio;F Romulo/D Kone, Abdoul;D Finkgrafe, Max;M Maksimovic, Andrija;F Gomis, Tidiam",g:""},
+"CL-NAP-BRU":{h:"G Milinkovic-Savic, Vanja;D Di Lorenzo, Giovanni;D Beukema, Sam;D Badiashile, Benoit;D Spinazzola, Leonardo;M De Bruyne, Kevin;M Gilmour, Billy;M Mctominay, Scott;F Politano, Matteo;F Hojlund, Rasmus;F Lang, Noa/G Pugliese, Claudio;D Marin, Rafa;D Rrahmani, Amir;M Favasuli, Costantino",a:"G Sommer, Yann;D Sabbe, Kyriani;D Han-beom, Lee;D Mechele, Brandon;D Seys, Joaquin;M Tsawa, Cheveyo;M Potts, Freddie;M Vanaken, Hans;F Forbs, Carlos;F Tresoldi, Nicolo;M Lemarechal, Felix/F Diakhon, Mamadou;F Vasovic, Andrej;M Virgili, Jan;M Koren, Tian Nai",g:""}};
+const MATCHES=Object.entries(RAW).flatMap(([lg,a])=>a.map(s=>{const[u,h,aw,sc,k]=s.split("|");return{u,h,a:aw,lg,k:k||u+h,live:sc[0]==="L",s:sc.replace("L","").replace("-","–")}}));
+/* Confirmed summer 2026 moves (source: Sports Mole club transfer pages) */
+const TRANSFERS=[
+{p:"Anthony Gordon",pos:"Winger",from:"Newcastle United",to:"Barcelona",fee:"£69.3m"},
+{p:"Piero Hincapié",pos:"Defender",from:"Bayer Leverkusen",to:"Arsenal",fee:"£34.5m"},
+{p:"Ewen Jaouen",pos:"Goalkeeper",from:"Reims",to:"Newcastle United",fee:"£24m"},
+{p:"Ladislav Krejčí",pos:"Defender",from:"Girona",to:"Wolves",fee:"£20m"},
+{p:"Raúl Jiménez",pos:"Striker",from:"Fulham",to:"Wolves",fee:"Free"},
+{p:"Kieran Trippier",pos:"Defender",from:"Newcastle United",to:"Wolves",fee:"Free"},
+{p:"Marcos Senesi",pos:"Defender",from:"Bournemouth",to:"Tottenham",fee:"Free"}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T={
+en:{sub:"La Liga and Champions League matches, plus who joined which club.",tm:"All matches",tt:"Transfers",sm:"Search team",sp:"Search player or club",up:"Live & upcoming",res:"Results",all:"All",tz:"Uzbekistan time (UTC+5)",tc:n=>n+" confirmed moves, summer 2026 window",mc:n=>n+(n===1?" match":" matches"),nm:"Real La Liga and Champions League fixtures and scores, captured 9 December 2026. This page is a snapshot and does not update by itself.",nt:"A short list of confirmed summer 2026 deals from Sports Mole. The winter window opens in January.",empty:"Nothing matches. Clear the search or change the filter.",live:"live at snapshot",xi:"Starting XI",bn:"Bench",nosq2:"Squad details for this match are not loaded yet.",pend:"result pending",ac:"All competitions",lgn:{"La Liga":"La Liga","Champions League":"Champions League"},gl:"Goals",og:"o.g.",pn:"pen.",nosq:"Squad not announced yet. Lineups appear once the teams release them.",free:"Free",pos:{},
+ days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],mon:["January","February","March","April","May","June","July","August","September","October","November","December"],df:(w,d,m)=>`${w}, ${d} ${m}`},
+ru:{sub:"Матчи Ла Лиги и Лиги чемпионов, а также трансферы игроков.",tm:"Все матчи",tt:"Трансферы",sm:"Поиск команды",sp:"Поиск игрока или клуба",up:"Идут и ближайшие",res:"Результаты",all:"Все",tz:"время Узбекистана (UTC+5)",tc:n=>n+" подтверждённых переходов, летнее окно 2026",mc:n=>{const a=n%10,b=n%100;return n+(a===1&&b!==11?" матч":a>=2&&a<=4&&(b<10||b>=20)?" матча":" матчей")},nm:"Реальные матчи и счёт Ла Лиги и Лиги чемпионов на 9 декабря 2026. Страница — снимок данных и сама не обновляется.",nt:"Короткий список подтверждённых летних трансферов 2026 по данным Sports Mole. Зимнее окно откроется в январе.",empty:"Ничего не найдено. Очистите поиск или смените фильтр.",live:"шёл на момент снимка",xi:"Стартовый состав",bn:"Запасные",nosq2:"Составы этого матча пока не загружены.",pend:"результат уточняется",ac:"Все турниры",lgn:{"La Liga":"Ла Лига","Champions League":"Лига чемпионов"},gl:"Голы",og:"авт.",pn:"пен.",nosq:"Составы ещё не объявлены. Они появятся, когда команды их опубликуют.",free:"Бесплатно",pos:{Winger:"Вингер",Defender:"Защитник",Goalkeeper:"Вратарь",Striker:"Нападающий"},
+ days:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],mon:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],df:(w,d,m)=>`${w}, ${d} ${m}`},
+uz:{sub:"La Liga va Chempionlar ligasi o‘yinlari hamda o‘yinchilar transferlari.",tm:"Barcha o‘yinlar",tt:"Transferlar",sm:"Jamoani qidirish",sp:"O‘yinchi yoki klubni qidirish",up:"Jonli va kutilayotgan",res:"Natijalar",all:"Hammasi",tz:"O‘zbekiston vaqti (UTC+5)",tc:n=>n+" ta tasdiqlangan transfer, 2026-yil yozgi oynasi",mc:n=>n+" ta o‘yin",nm:"La Liga va Chempionlar ligasining haqiqiy o‘yinlari va hisoblari, 2026-yil 9-dekabr holatiga. Sahifa o‘zgarmas nusxa bo‘lib, o‘zi yangilanmaydi.",nt:"Sports Mole ma’lumotlariga ko‘ra 2026-yil yozgi oynasidagi tasdiqlangan transferlarning qisqa ro‘yxati. Qishki oyna yanvarda ochiladi.",empty:"Hech narsa topilmadi. Qidiruvni tozalang yoki filtrni o‘zgartiring.",live:"suratga olingan paytda davom etayotgan edi",xi:"Boshlang‘ich tarkib",bn:"Zaxira",nosq2:"Bu o‘yin tarkiblari hali yuklanmagan.",pend:"natija aniqlanmoqda",ac:"Barcha turnirlar",lgn:{"La Liga":"La Liga","Champions League":"Chempionlar ligasi"},gl:"Gollar",og:"o‘z darv.",pn:"pen.",nosq:"Tarkiblar hali e’lon qilinmagan. Jamoalar e’lon qilgach ko‘rinadi.",free:"Bepul",pos:{Winger:"Qanot hujumchisi",Defender:"Himoyachi",Goalkeeper:"Darvozabon",Striker:"Hujumchi"},
+ days:["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"],mon:["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],df:(w,d,m)=>`${d}-${m}, ${w}`}};
+const LN={uz:"UZ",ru:"RU",en:"EN"};
+let lang="en";
+try{const sv=localStorage.getItem("tl-lang");if(sv&&T[sv])lang=sv;else{const n=(navigator.language||"").slice(0,2);if(T[n])lang=n}}catch(e){const n=(navigator.language||"").slice(0,2);if(T[n])lang=n}
+const t=()=>T[lang];
+const esc2=esc;
+const D=m=>new Date(m.u+":00Z");
+const L=m=>new Date(D(m).getTime()+5*3600000); /* Uzbekistan = UTC+5, no DST */
+const dayKey=m=>L(m).toISOString().slice(0,10);
+const dayLbl=m=>{const x=L(m),T_=t();return T_.df(T_.days[x.getUTCDay()],x.getUTCDate(),T_.mon[x.getUTCMonth()])};
+const tm=m=>{const x=L(m);return String(x.getUTCHours()).padStart(2,"0")+":"+String(x.getUTCMinutes()).padStart(2,"0")};
+const open=new Set();
+const nmf=x=>{const i=x.indexOf(", ");return i<0?x:x.slice(i+2)+" "+x.slice(0,i)};
+const plist=(str,T_)=>{const [st,bn]=str.split("/");const li=a=>a.split(";").map(p=>`<li><i>${p[0]}</i>${esc(nmf(p.slice(2)))}</li>`).join("");return `<h4>${T_.xi}</h4><ul>${li(st)}</ul><h4>${T_.bn}</h4><ul class="bn">${li(bn)}</ul>`};
+const panel=(m,T_)=>{const q=SQ[m.k];if(!q)return `<div class="sq none">${esc(m.s&&!m.live?T_.nosq2:T_.nosq)}</div>`;
+ const gl=!q.g?"":q.g.split(";").map(x=>{const[t,sd,p,f]=x.split("|");return `<span>${t}′ ${esc(nmf(p))}${f==="og"?" ("+T_.og+")":f==="p"?" ("+T_.pn+")":""}</span>`}).join("");
+ return `<div class="sq">${gl?`<div class="gls"><b>${T_.gl}</b> ${gl}</div>`:""}<div class="cols"><div><h3>${esc(m.h)}</h3>${plist(q.h,T_)}</div><div><h3>${esc(m.a)}</h3>${plist(q.a,T_)}</div></div></div>`};
+const pending=m=>!m.s&&Date.now()>D(m).getTime()+10800000;
+let view="f",q="",st="up",cp="";
+function langs(){
+ $("langs").innerHTML=Object.keys(LN).map(k=>`<button data-l="${k}" aria-pressed="${k===lang}">${LN[k]}</button>`).join("");
+ $("langs").querySelectorAll("button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("tl-lang",lang)}catch(e){}apply()});
+}
+function tools(){
+ const T_=t();
+ if(view==="t")$("tools").innerHTML=`<input id="q" type="search" placeholder="${esc(T_.sp)}" value="${esc(q)}" aria-label="${esc(T_.sp)}">`;
+ else $("tools").innerHTML=`<input id="q" type="search" placeholder="${esc(T_.sm)}" value="${esc(q)}" aria-label="${esc(T_.sm)}"><select id="st" aria-label="${esc(T_.up)}"><option value="up" ${st==="up"?"selected":""}>${esc(T_.up)}</option><option value="res" ${st==="res"?"selected":""}>${esc(T_.res)}</option><option value="all" ${st==="all"?"selected":""}>${esc(T_.all)}</option></select><select id="cp" aria-label="${esc(T_.ac)}"><option value="">${esc(T_.ac)}</option>${Object.keys(RAW).map(l=>`<option value="${l}" ${l===cp?"selected":""}>${esc(T_.lgn[l]||l)}</option>`).join("")}</select>`;
+ $("q").oninput=e=>{q=e.target.value;render()};
+ if($("st")){$("st").onchange=e=>{st=e.target.value;render()};$("cp").onchange=e=>{cp=e.target.value;render()}}
+}
+function render(){
+ document.documentElement.dataset.comp=view==="f"?(cp==="La Liga"?"laliga":cp===""?"all":""):"";
+ const T_=t(),n=q.trim().toLowerCase();let html="",c=0;
+ if(view==="t"){
+  const r=TRANSFERS.filter(x=>!n||(x.p+x.from+x.to).toLowerCase().includes(n));c=r.length;
+  html=r.map(x=>`<div class="card"><div class="tr"><div><b>${esc(x.p)}</b> <span class="pos">${esc(T_.pos[x.pos]||x.pos)}</span></div><div class="fee ${x.fee==="Free"?"free":""}">${esc(x.fee==="Free"?T_.free:x.fee)}</div><div class="move"><span class="club">${esc(x.from)}</span><span aria-hidden="true">›</span><span class="club to">${esc(x.to)}</span></div></div></div>`).join("");
+  $("count").textContent=T_.tc(c);$("note").textContent=T_.nt;
+ }else{
+  const played=m=>(m.s&&!m.live)||pending(m);
+  const r=MATCHES.filter(m=>(!cp||m.lg===cp)&&(!n||(m.h+m.a).toLowerCase().includes(n))&&(st==="all"||(st==="res"?played(m):!played(m))));
+  r.sort((a,b)=>st==="res"?b.u.localeCompare(a.u):a.u.localeCompare(b.u));c=r.length;
+  const days=[...new Set(r.map(dayKey))];
+  html=days.map(d=>{const g=r.filter(m=>dayKey(m)===d);return `<section><div class="day">${dayLbl(g[0])}</div><div class="card">${g.map(m=>`<div class="m"><div class="fx" role="button" tabindex="0" data-k="${m.k}" aria-expanded="${open.has(m.k)}"><span class="t">${tm(m)}</span><span class="h">${esc(m.h)}</span><span class="sc ${m.live?"lv":m.s?"":"up"}">${m.s?m.s:pending(m)?"–":"vs"}</span><span class="a">${esc(m.a)}</span><span class="lg">${esc(T_.lgn[m.lg]||m.lg)}${m.live?" · "+T_.live:pending(m)?" · "+T_.pend:""} ${open.has(m.k)?"▴":"▾"}</span></div>${open.has(m.k)?panel(m,T_):""}</div>`).join("")}</div></section>`}).join("");
+  $("count").textContent=T_.mc(c)+" · "+T_.tz;$("note").textContent=T_.nm;
+ }
+ $("list").className="grid";
+ $("list").innerHTML=c?html:`<div class="card empty">${esc(T_.empty)}</div>`;
+}
+function tog(el){const k=el&&el.dataset.k;if(!k)return;open.has(k)?open.delete(k):open.add(k);render()}
+$("list").addEventListener("click",e=>tog(e.target.closest(".fx")));
+$("list").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const f=e.target.closest(".fx");if(f){e.preventDefault();tog(f);const k=f.dataset.k;const n=$("list").querySelector('[data-k="'+k+'"]');if(n)n.focus()}}});
+function apply(){const T_=t();document.documentElement.lang=lang;$("sub").textContent=T_.sub;$("tab-f").textContent=T_.tm;$("tab-t").textContent=T_.tt;langs();tools();render()}
+function setView(v){view=v;q="";$("tab-t").setAttribute("aria-selected",v==="t");$("tab-f").setAttribute("aria-selected",v==="f");tools();render()}
+$("tab-t").onclick=()=>setView("t");$("tab-f").onclick=()=>setView("f");
+apply();
+</script>
+</body>
+</html>
